@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body {
+font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+padding: 16px;
+background: #f7f7f7;
+}
+.cards {
+display: grid;
+gap: 16px;
+justify-content: center;
+}
+.card {
+width: 100%;
+max-width: 320px;
+margin: 20px auto;
+background-color: #fff;
+box-shadow: 0 0 10px #ccc;
+padding: 10px;
+text-align: left;
+}
+
+.title {
+font-size: 22px;
+font-weight: bold;
+}
+
+.price {
+font-size: 18px;
+color: green;
+}
+
+.features {
+list-style: none;
+padding-left: 0;
+}
+
+.features li {
+padding: 4px;
+border-bottom: 1px solid #eee;
+}
+
+.btn {
+background: blue;
+color: white;
+padding: 10px 20px;
+border: none;
+margin-top: 10px;
+}
+
+.btn:hover {
+background: darkblue;
+}
+</style>
+</head>
+<body>
+
+<div id="app" class="cards"></div>
+
+<script>
+function Card(title, price, features, options) {
+const opts = options || {};
+const ctaText = opts.ctaText || "Démarrer l'essai";
+
+const card = document.createElement('div');
+card.className = 'card';
+
+const h2 = document.createElement('h2');
+h2.className = 'title';
+h2.textContent = title;
+card.appendChild(h2);
+
+const p = document.createElement('p');
+p.className = 'price';
+p.textContent = price;
+card.appendChild(p);
+
+const ul = document.createElement('ul');
+ul.className = 'features';
+(features || []).forEach(function(feature) {
+const li = document.createElement('li');
+li.textContent = feature;
+ul.appendChild(li);
+});
+card.appendChild(ul);
+
+const btn = document.createElement('button');
+btn.className = 'btn';
+btn.type = 'button';
+btn.textContent = ctaText;
+card.appendChild(btn);
+
+return card;
+}
+
+// Render example using previous static content
+var app = document.getElementById('app');
+if (app) {
+app.appendChild(Card(
+  'Forfait de base',
+  '9,99 $/mois',
+  ['1 Go de stockage', 'Assistance de base', 'Toutes les fonctionnalités principales']
+));
+}
+</script>
+
+</body>
+</html>
